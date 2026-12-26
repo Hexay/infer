@@ -37,3 +37,16 @@ test_format!(Image, "image/vnd.djvu", "djvu", djvu1, "sample_single.djvu");
 test_format!(Image, "image/vnd.djvu", "djvu", djvu2, "sample_multi.djvu");
 
 test_format!(Image, "image/vnd.dwg", "dwg", dwg, "sample.dwg");
+
+#[test]
+fn tiff_with_a_byte_of_the_cr2_marker() {
+    let mut buf = *b"II*\0\x0c\0\0\0\0\0\0\0";
+    for (first, second) in [(b'C', 0), (0, b'R'), (b'C', b'R')] {
+        buf[8] = first;
+        buf[9] = second;
+        assert!(infer::image::is_tiff(&buf));
+    }
+    buf[10] = 2;
+    assert!(infer::image::is_cr2(&buf));
+    assert!(!infer::image::is_tiff(&buf));
+}

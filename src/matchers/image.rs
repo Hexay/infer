@@ -60,8 +60,6 @@ pub fn is_tiff(buf: &[u8]) -> bool {
     buf.len() > 9
         && ((buf[0] == 0x49 && buf[1] == 0x49 && buf[2] == 0x2A && buf[3] == 0x0)
             || (buf[0] == 0x4D && buf[1] == 0x4D && buf[2] == 0x0 && buf[3] == 0x2A))
-        && buf[8] != 0x43
-        && buf[9] != 0x52
         && !is_cr2(buf) // To avoid conflicts differentiate Tiff from CR2
 }
 
